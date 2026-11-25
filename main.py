@@ -1,3 +1,4 @@
+import pandas as pd
 import requests
 from getpass import getpass
 
@@ -21,8 +22,21 @@ print(response.status_code)
 
 daily_data = data["Time Series (Daily)"]
 
+rows = []
 for date, values in daily_data.items():
-    closing_price = float(values["4. close"])
-    print("the closing price on ", date, "was", closing_price)
+    rows.append({
+        "Date": date ,
+        "Open": float(values["1. open"]),
+        "High": float(values["2. high"]) ,
+        "Low": float(values["3. low"]) ,
+        "Close": float(values["4. close"]) ,
+        "Volume": float(values["5. volume"])
+    })
+
+df = pd.DataFrame(rows)
+df["Date"] = pd.to_datetime(df["Date"])
+df = df.sort_values("Date")
+df = df.reset_index(drop=True)
+print(df)
 
 
