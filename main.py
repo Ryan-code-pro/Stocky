@@ -6,7 +6,12 @@ import pandas as pd
 import requests
 from getpass import getpass
 
-api_key = "IWSJPZVMWWV0NAHT"
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("API_KEY")
 
 url = "https://www.alphavantage.co/query"
 

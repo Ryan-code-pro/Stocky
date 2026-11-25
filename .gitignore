@@ -1,0 +1,5 @@
+.env
+.env.*
+.stocky/
+__pycache__/
+*.py[cod]
