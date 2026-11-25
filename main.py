@@ -1,7 +1,7 @@
 import requests
 from getpass import getpass
 
-api_key = getpass("IWSJPZVMWWV0NAHT")
+api_key = "IWSJPZVMWWV0NAHT"
 
 url = "https://www.alphavantage.co/query"
 
@@ -14,16 +14,15 @@ params = {
 
 response = requests.get(url, params=params, timeout=20)
 
+data = response.json()
+
 print("HTTP:", response.status_code)
 print(response.status_code)
 
-data = response.json()
+daily_data = data["Time Series (Daily)"]
 
-if "Error Message" in data:
-    print("API Error:", data["Error Message"])
-elif "Note" in data:
-    print("API Notice:", data["Note"])
-else:
-    print("Data received successfully!")
-    print(data)
+for date, values in daily_data.items():
+    closing_price = float(values["4. close"])
+    print("the closing price on ", date, "was", closing_price)
+
 
