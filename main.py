@@ -1,3 +1,7 @@
+import matplotlib
+matplotlib.use("QtAgg")
+
+import matplotlib.pyplot as plt
 import pandas as pd
 import requests
 from getpass import getpass
@@ -37,6 +41,28 @@ df = pd.DataFrame(rows)
 df["Date"] = pd.to_datetime(df["Date"])
 df = df.sort_values("Date")
 df = df.reset_index(drop=True)
+df["Daily_Return"] = df["Close"].pct_change() * 100
+
+print(df[["Date", "Close", "Daily_Return"]].tail(10))
 print(df)
 
+plt.figure(figsize=(12,6))
+
+plt.plot(
+    df["Date"],
+    df["Close"],
+    color="blue",
+    linewidth=2,
+    label="Closing Price"
+)
+
+plt.title("IBM Historical Stock Prices")
+plt.xlabel("Date")
+plt.ylabel("Price (USD)")
+
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+
+plt.show()
 
