@@ -48,6 +48,39 @@ df = df.sort_values("Date")
 df = df.reset_index(drop=True)
 df["Daily_Return"] = df["Close"].pct_change() * 100
 
+#Feature engineering
+
+df["MA_5"] = df["Close"].rolling(window=5).mean()
+df["MA_10"] = df["Close"].rolling(window=10).mean()
+df["MA_20"] = df["Close"].rolling(window=20).mean()
+
+#volatality
+
+df["Volatality_5"] = df["Daily_Return"].rolling(window=5).std()
+df["Volatality_10"] = df["Daily_Return"].rolling(window=10).std()
+
+#Volume change
+df["Volume_change"] = df["Volume"].pct_change() * 100
+
+print("Feature engineering")
+
+print(df.tail(10))
+
+print("\nClosing Price Statistics:")
+print(df["Close"].describe())
+
+print("\nDaily Return Statistics:")
+print(df["Daily_Return"].describe())
+
+print("\nTrading Volume Statistics:")
+print(df["Volume"].describe())
+
+print("\nHighest Daily Return:")
+print(df.loc[df["Daily_Return"].idxmax()])
+
+print("\nLowest Daily Return:")
+print(df.loc[df["Daily_Return"].idxmin()])
+
 print(df[["Date", "Close", "Daily_Return"]].tail(10))
 print(df)
 
