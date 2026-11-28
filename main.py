@@ -4,7 +4,6 @@ matplotlib.use("QtAgg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import requests
-from getpass import getpass
 
 import os
 from dotenv import load_dotenv
@@ -26,11 +25,13 @@ response = requests.get(url, params=params, timeout=20)
 
 data = response.json()
 
-print("HTTP:", response.status_code)
-print(response.status_code)
+if response.status_code == "200":
+    print("API data fetched successfully")
+
+if "Time Series (Daily)" not in data:
+    raise ValueError(f"API response error: {data}")
 
 daily_data = data["Time Series (Daily)"]
-
 rows = []
 for date, values in daily_data.items():
     rows.append({
@@ -54,35 +55,28 @@ df["MA_5"] = df["Close"].rolling(window=5).mean()
 df["MA_10"] = df["Close"].rolling(window=10).mean()
 df["MA_20"] = df["Close"].rolling(window=20).mean()
 
+df["Target"] = df["Daily_Return"].shift(-1)
+
+print("feature engineering complete")
 #volatality
 
-df["Volatality_5"] = df["Daily_Return"].rolling(window=5).std()
-df["Volatality_10"] = df["Daily_Return"].rolling(window=10).std()
+df["Volatility_5"] = df["Daily_Return"].rolling(window=5).std()
+df["Volatility_10"] = df["Daily_Return"].rolling(window=10).std()
 
 #Volume change
+
 df["Volume_change"] = df["Volume"].pct_change() * 100
 
-print("Feature engineering")
+#preparign data
 
-print(df.tail(10))
+features = [ "Daily_Return", "MA_5", "MA_10", "MA_20", "Volatility_5", "Volatility_10", "Volume_change"]
+target = "Target"
+model_data = df[features + [target]].copy() #removes info not needed
+model_data = model_data.dropna() #removes empty rows
 
-print("\nClosing Price Statistics:")
-print(df["Close"].describe())
+print("Usable model data: ",len(model_data))
 
-print("\nDaily Return Statistics:")
-print(df["Daily_Return"].describe())
-
-print("\nTrading Volume Statistics:")
-print(df["Volume"].describe())
-
-print("\nHighest Daily Return:")
-print(df.loc[df["Daily_Return"].idxmax()])
-
-print("\nLowest Daily Return:")
-print(df.loc[df["Daily_Return"].idxmin()])
-
-print(df[["Date", "Close", "Daily_Return"]].tail(10))
-print(df)
+print("Data preparation complete")
 
 plt.figure(figsize=(12,6))
 
@@ -103,4 +97,20 @@ plt.grid(True)
 plt.tight_layout()
 
 plt.show()
+
+
+#train test split
+
+X = model_data[features]
+Y = model_data[target]
+
+split-index = int(len(model_data) * 0.8) 
+X_train = X.iloc[:split_index]
+X_test = X.iloc[split_index:]
+
+y_train = y.iloc[:split_index]
+y_test = y.iloc[split_index:]
+
+print("training set samples: ", len(X_train))
+print("test set samples: ", len(X_test))
 
