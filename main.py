@@ -77,3 +77,11 @@ model.train(
     epochs=1000
 )
 
+#Generate predictions for historical data
+historical_predictions = model.predict(X)
+
+#Generate future day indices
+future_X = np.arange(len(df), len(df) + 30)
+
+#Predict future closing prices
+future_predictions = model.predict(future_X)
