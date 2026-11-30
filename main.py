@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib
 matplotlib.use("QtAgg")
-
+from ann import LinearANN
 import matplotlib.pyplot as plt
 import pandas as pd
 import requests
@@ -68,8 +68,12 @@ print("Input samples: ", len(X))
 print("Target samples: ", len(y))
 
 #Import ANN
+model = LinearANN()
 
-from ann import LinearANN
-
-model = LinearANN
+model.train(
+    X,
+    y,
+    learning_rate=0.01,
+    epochs=1000
+)
 
