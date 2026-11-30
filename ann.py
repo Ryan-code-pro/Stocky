@@ -56,5 +56,11 @@ class LinearANN:
             if epoch % 100 == 0:
                 loss = self.calculate_loss(predictions, y)
                 print(f"Epoch: {epoch}, Loss: {loss:4f}")
+    def predict(self, X):
+        X = np.asarray(X, dtype = float)
+        X_scaled = (X -self.X_mean) / self.X_std
+        predictions_scaled = self.forward(X_scaled)
+        predictions = self.inverse_scale(predictions_scaled)
+        return predictions
 
 
