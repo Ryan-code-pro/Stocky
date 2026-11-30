@@ -19,7 +19,7 @@ class LinearANN:
         return loss
     def fit_scalers(self, X, y):
 
-        self.X_mean = np.mean(x)
+        self.X_mean = np.mean(X)
         self.X_std = np.std(X)
 
         self.y_mean = np.mean(y)
@@ -49,11 +49,12 @@ class LinearANN:
             bias_gradient = 2 * np.mean(error)
 
             #Update weigth and bias
-            self.weight = learning_rate * weight_gradient
-            self.bias = learning_rate * bias_gradient
+            self.weight -= learning_rate * weight_gradient
+            self.bias -= learning_rate * bias_gradient
 
             #Display training progress
             if epoch % 100 == 0:
+                current_predictions = self.forward(X)
                 loss = self.calculate_loss(predictions, y)
                 print(f"Epoch: {epoch}, Loss: {loss:4f}")
     def predict(self, X):
