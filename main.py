@@ -70,12 +70,28 @@ print("Target samples: ", len(y))
 #Import ANN
 model = LinearANN()
 
-model.train(
-    X,
-    y,
-    learning_rate=0.01,
-    epochs=1000
-)
+#splitting training and testing data
+
+split_index = int(len(X) * 0.8)
+
+X_train = X[:split_index]
+X_test = X[split_index:]
+
+y_train = y[:split_index]
+y_test = y[split_index:]
+
+#training
+model.train(X_train, y_train, learning_rate = 0.01, epochs=1000)
+
+#testing
+test_predictions = model.predict(X_test)
+
+#Calculate evaluation test_predictions
+mae = np.mean(np.abs(y_test - test_predictions))
+rmse = np.sqrt(np.mean((y_test - test_predictions) ** 2))
+
+print(f"MAE: ${mae:.4f}")
+print(f"RMSE: ${rmse:.4f}")
 
 #Generate predictions for historical data
 historical_predictions = model.predict(X)
