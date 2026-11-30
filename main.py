@@ -85,3 +85,23 @@ future_X = np.arange(len(df), len(df) + 30)
 
 #Predict future closing prices
 future_predictions = model.predict(future_X)
+
+future_dates = pd.bdate_range( start=df["Date"].iloc[-1] + pd.Timedelta(days=1), periods=30)
+
+plt.figure(figsize = (12, 6))
+
+plt.plot(df["Date"], y, label= "Actual Closing Price")
+
+plt.plot(df["Date"], historical_predictions, label="Model Regression Line")
+
+plt.plot(future_dates, future_predictions, label = "Future Predictions", linestyle = "--")
+
+future_dates = pd.bdate_range( start = df["Date"].iloc[-1] + pd.Timedelta(days=1), periods=30)
+
+plt.title("Stocky - IBM Stock Price Prediction")
+plt.xlabel("Date")
+plt.ylabel("Closing Price (USD)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
