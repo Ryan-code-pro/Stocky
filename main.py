@@ -86,6 +86,40 @@ model.train(X_train, y_train, learning_rate = 0.01, epochs=1000)
 #testing
 test_predictions = model.predict(X_test)
 
+previous_close = y[split_index - 1:-1]
+
+actual_movement = y_test - previous_close
+predicted_movement = test_predictions - previous_close
+
+#convert movements into classes
+
+actual_class = (actual_movement > 0).astype(int)
+predicted_class = (predicted_movement > 0).astype(int)
+# claculating TP FP TN FN
+TP = np.sum((actual_class == 1) & (predicted_class == 1))
+FP = np.sum((actual_class == 0) & (predicted_class == 1))
+TN = np.sum((actual_class == 0) & (predicted_class == 0))
+FN = np.sum((actual_class == 1) & (predicted_class == 0))
+
+print(f"True Positive: {TP}")
+print(f"False Positive: {FP}")
+print(f"True Negative: {TN}")
+print(f"False Negative: {FN}")
+#calculating accuracy, precision, recall, specificity
+accuracy = ((TP + TN) / (TP + TN + FP + FN)) * 100
+precision = TP / (TP + FP)
+recall = TP / (TP + FN)
+specificity = TN / (TN + FP)
+
+f1_score = ((2*precision*recall) / (precision + recall)
+            if (precision * recall) else 0)
+
+print("Accuracy: ", accuracy)
+print("Precision: ", precision)
+print("Recall: ", recall)
+print("Specificity: ", specificity)
+print("F1_score: ", f1_score)
+
 #Calculate evaluation test_predictions
 mae = np.mean(np.abs(y_test - test_predictions))
 rmse = np.sqrt(np.mean((y_test - test_predictions) ** 2))

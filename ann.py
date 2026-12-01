@@ -55,7 +55,7 @@ class LinearANN:
             #Display training progress
             if epoch % 100 == 0:
                 current_predictions = self.forward(X)
-                loss = self.calculate_loss(predictions, y)
+                loss = self.calculate_loss(current_predictions, y)
                 print(f"Epoch: {epoch}, Loss: {loss:4f}")
     def predict(self, X):
         X = np.asarray(X, dtype = float)
