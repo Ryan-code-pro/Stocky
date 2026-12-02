@@ -1,6 +1,12 @@
+import os
+os.environ["QT_API"] = "pyside6"
+
 import sys
 
-from main import metrics, confusion_matrix, latest_price
+from main import (metrics, confusion_matrix, latest_price, stock_data, historical_predictions, future_dates, future_predictions)
+
+from matplotlib.backends.backend_qtagg import FigureCanvas
+from matplotlib.figure import Figure
 
 from PySide6.QtWidgets import (
     QApplication,
@@ -10,14 +16,55 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QLabel,
     QPushButton,
-    QStackedWidget
+    QStackedWidget,
+    QTableWidget,
+    QTableWidgetItem,
+    QHeaderView,
+    QSplitter
 )
 
 
 from PySide6.QtCore import Qt
 
 class StockyWindow(QMainWindow):
+    def create_stock_graph(self):
+        figure = Figure(figsize = (10, 5), facecolor="#171923")
 
+        self.canvas = FigureCanvas(figure)
+
+        ax = figure.add_subplot(111)
+        ax.set_facecolor("#252A38")
+
+        ax.plot(
+            stock_data["Date"],
+            stock_data["Close"],
+            label="Actual Closing Price"
+        )
+        ax.plot(
+            stock_data["Date"],
+            historical_predictions,
+            label=" ANN Regression"
+        )
+        ax.plot(
+            future_dates,
+            future_predictions,
+            label="Future Predictions",
+            linestyle="--"
+        )
+
+        ax.set_title("IBM Stock Price Prediction", color="white")
+        ax.set_xlabel("Date", color="white")
+        ax.set_ylabel("Price(USD)", color="white")
+
+        ax.tick_params(colors="white")
+        ax.legend(facecolor="#252A38", labelcolor="white")
+
+        for spine in ax.spines.values():
+            spine.set_color("#45405F")
+
+        ax.grid(True, alpha=0.2)
+        figure.tight_layout()
+        return self.canvas
     def __init__(self):
         super().__init__()
 
@@ -54,6 +101,8 @@ class StockyWindow(QMainWindow):
 
         dashboard = QWidget()
         dashboard_layout = QVBoxLayout(dashboard)
+        graph = self.create_stock_graph()
+        dashboard_layout.addWidget(graph)
 
         title = QLabel("STOCKY DASHBOARD")
         price = QLabel(f"IBM: ${latest_price:.2f}")

@@ -2,7 +2,6 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 from ann import LinearANN
-import matplotlib.pyplot as plt
 import pandas as pd
 import requests
 
@@ -158,20 +157,11 @@ latest_price = y[-1]
 
 future_dates = pd.bdate_range( start=df["Date"].iloc[-1] + pd.Timedelta(days=1), periods=30)
 
-plt.figure(figsize = (12, 6))
+#Data for the ui
 
-plt.plot(df["Date"], y, label= "Actual Closing Price")
+stock_data = df.copy()
 
-plt.plot(df["Date"], historical_predictions, label="Model Regression Line")
-
-plt.plot(future_dates, future_predictions, label = "Future Predictions", linestyle = "--")
-
-future_dates = pd.bdate_range( start = df["Date"].iloc[-1] + pd.Timedelta(days=1), periods=30)
-
-plt.title("Stocky - IBM Stock Price Prediction")
-plt.xlabel("Date")
-plt.ylabel("Closing Price (USD)")
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-#plt.show()
+prediction_data = pd.DataFrame({
+    "Date": future_dates,
+    "Predicted_Close": future_predictions
+})
