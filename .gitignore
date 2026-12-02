@@ -1,5 +1,21 @@
+# Secrets
 .env
-.env.*
+
+# Python environment
 .stocky/
+.venv/
+venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Build artifacts
+build/
+dist/
+AppDir/
+*.AppImage
+
+# Editor files
+.vscode/
+.idea/
