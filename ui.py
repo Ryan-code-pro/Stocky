@@ -7,7 +7,7 @@ from main import (metrics, confusion_matrix, latest_price, stock_data, historica
 
 from matplotlib.backends.backend_qtagg import FigureCanvas
 from matplotlib.figure import Figure
-
+from PySide6.QtWidgets import QGridLayout
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -20,7 +20,8 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QHeaderView,
-    QSplitter
+    QSplitter,
+    QGridLayout
 )
 
 
@@ -65,6 +66,113 @@ class StockyWindow(QMainWindow):
         ax.grid(True, alpha=0.2)
         figure.tight_layout()
         return self.canvas
+    def create_analysis_page(self):
+
+        page = QWidget()
+        layout = QVBoxLayout(page)
+
+        title = QLabel("MODEL ANALYSIS")
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        layout.addWidget(title)
+        grid = QGridLayout()
+
+        analysis_items = [
+                ("Accuracy", f"{metrics['accuracy']:.2f}%"),
+                ("Precision", f"{metrics['precision']:.4f}"),
+                ("Recall", f"{metrics['precision']:.4f}"),
+                ("Specifity",f"{metrics['specificity']:.4f}"),
+                ("F1 Score", f"{metrics["f1_score"]:.4f}"),
+                ("MAE", f"${metrics['mae']:.4f}"),
+                ("RMSE", f"${metrics['rmse']:.4f}")
+        ]
+        for i, (name, value) in enumerate(analysis_items):
+
+            label = QLabel(f"{name}\n{value}")
+            label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            label.setMinimumHeight(90)
+            label.setStyleSheet("""
+                background-color: #252A38;
+                border-radius: 10px;
+                padding: 12px;
+                font-size: 16px;
+                """)
+            grid.addWidget( label, i // 2, i % 2)
+        layout.addLayout(grid)
+
+        matrix_title = QLabel("CONFUSION MATRIX")
+        matrix_title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        layout.addWidget(matrix_title)
+
+        matrix_table = QTableWidget(2, 2)
+
+        matrix_table.setHorizontalHeaderLabels([
+            "Predicted Down",
+            "Predicted Up"
+        ])
+
+        matrix_table.setVerticalHeaderLabels([
+            "Actual Down",
+            "Actual Up"
+        ])
+        for row in range(2):
+            for col in range(2):
+                item = QTableWidgetItem(
+                    str(confusion_matrix[row][col])
+
+                )
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                matrix_table.setItem(row, col, item)
+        matrix_table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+
+        )
+
+        layout.addWidget(matrix_table)
+        return page
+    def create_predictions_page(self):
+
+        page = QWidget()
+        layout= QVBoxLayout(page)
+
+        title = QLabel("FUTURE PREDICTIONS")
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        current_price = QLabel(
+            f"Latest IBM Price: ${latest_price:.2f}"
+        )
+
+        current_price.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        layout.addWidget(title)
+        layout.addWidget(current_price)
+
+        table = QTableWidget(len(future_dates), 2)
+        table.setHorizontalHeaderLabels([
+            "Date",
+            "Predicted Closing Price"
+        ])
+        for i in range(len(future_dates)):
+            date_item = QTableWidgetItem(
+                future_dates[i].strftime("%Y-%m-%d")
+            )
+
+            price_item = QTableWidgetItem(
+                f"${future_predictions[i]:.2f}"
+            )
+
+            date_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            price_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            
+            table.setItem(i, 0, date_item)
+            table.setItem(i, 1, price_item)
+        table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        layout.addWidget(table)
+
+        return page
     def __init__(self):
         super().__init__()
 
@@ -113,11 +221,8 @@ class StockyWindow(QMainWindow):
         dashboard_layout.addWidget(title)
         dashboard_layout.addWidget(price)
         
-        analysis = QLabel("Model Analysis")
-        analysis.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        predictions = QLabel("Future Predictions")
-        predictions.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        analysis = self.create_analysis_page()
+        predictions = self.create_predictions_page()
         self.pages.addWidget(dashboard)
         self.pages.addWidget(analysis)
         self.pages.addWidget(predictions)
