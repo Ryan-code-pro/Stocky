@@ -1,5 +1,7 @@
 import sys
 
+from main import metrics, confusion_matrix, latest_price
+
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -50,8 +52,17 @@ class StockyWindow(QMainWindow):
         #Main content area
         self.pages =    QStackedWidget()
 
-        dashboard = QLabel("Welcome to Stocky Dashboard")
-        dashboard.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        dashboard = QWidget()
+        dashboard_layout = QVBoxLayout(dashboard)
+
+        title = QLabel("STOCKY DASHBOARD")
+        price = QLabel(f"IBM: ${latest_price:.2f}")
+
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        price.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        
+        dashboard_layout.addWidget(title)
+        dashboard_layout.addWidget(price)
         
         analysis = QLabel("Model Analysis")
         analysis.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -64,10 +75,14 @@ class StockyWindow(QMainWindow):
 
         #Navigating connections
         self.dashboard_btn.clicked.connect(
-            lambda: self.pages.setCurrentIndex(1)
+            lambda: self.pages.setCurrentIndex(0)
         )
 
         self.analysis_btn.clicked.connect(
+            lambda: self.pages.setCurrentIndex(1)
+        )
+
+        self.predictions_btn.clicked.connect(
             lambda: self.pages.setCurrentIndex(2)
         )
 
@@ -112,3 +127,4 @@ if __name__ == "__main__":
     window.show()
 
     sys.exit(app.exec())
+

@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib
-matplotlib.use("QtAgg")
+matplotlib.use("Agg")
 from ann import LinearANN
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -50,6 +50,11 @@ df = df.sort_values("Date")
 df = df.reset_index(drop=True)
 df["Daily_Return"] = df["Close"].pct_change() * 100
 
+#Moving averages
+df["MA_5"] = df["Close"].rolling(window=5).mean()
+df["MA_10"] = df["Close"].rolling(window=10).mean()
+df["MA_20"] = df["Close"].rolling(window=20).mean()
+
 #volatality
 
 df["Volatility_5"] = df["Daily_Return"].rolling(window=5).std()
@@ -57,7 +62,7 @@ df["Volatility_10"] = df["Daily_Return"].rolling(window=10).std()
 
 #Volume change
 
-df["Volume_change"] = df["Volume"].pct_change() * 100
+df["Volume_Change"] = df["Volume"].pct_change() * 100
 
 #Prepare ANN input and target
 
@@ -119,13 +124,27 @@ print("Precision: ", precision)
 print("Recall: ", recall)
 print("Specificity: ", specificity)
 print("F1_score: ", f1_score)
-
 #Calculate evaluation test_predictions
 mae = np.mean(np.abs(y_test - test_predictions))
 rmse = np.sqrt(np.mean((y_test - test_predictions) ** 2))
 
 print(f"MAE: ${mae:.4f}")
 print(f"RMSE: ${rmse:.4f}")
+
+metrics = {
+    "accuracy": accuracy,
+    "precision": precision,
+    "recall": recall,
+    "specificity": specificity,
+    "f1_score": f1_score,
+    "mae": mae,
+    "rmse": rmse
+}
+
+confusion_matrix = [
+    [TN, FP],
+    [FN, TP]
+]
 
 #Generate predictions for historical data
 historical_predictions = model.predict(X)
@@ -135,6 +154,7 @@ future_X = np.arange(len(df), len(df) + 30)
 
 #Predict future closing prices
 future_predictions = model.predict(future_X)
+latest_price = y[-1]
 
 future_dates = pd.bdate_range( start=df["Date"].iloc[-1] + pd.Timedelta(days=1), periods=30)
 
@@ -154,4 +174,4 @@ plt.ylabel("Closing Price (USD)")
 plt.legend()
 plt.grid(True)
 plt.tight_layout()
-plt.show()
+#plt.show()
