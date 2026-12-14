@@ -50,29 +50,29 @@ Currently it predicts for only one parameter that is closing price, and for that
 
 ### 2. How to use
   #### Viewing predictions
-    Navigate to dashboard in the ui,
-    Notice that there are two graphs, one a straight line the other quite zig zag.
-    The zig zag graph is the actual past data the model has just trained on, straight line represents our prediction model,
-    The points that the straight line touches next after the past data ends are our future predictions
+  Navigate to dashboard in the ui,
+  Notice that there are two graphs, one a straight line the other quite zig zag.
+  The zig zag graph is the actual past data the model has just trained on, straight line represents our prediction model,
+  The points that the straight line touches next after the past data ends are our future predictions
 
-    Now navigate to predictions, here you will see all the future predictions made by themodel till a certain date, orgainised and sorted with respect to date.
+  Now navigate to predictions, here you will see all the future predictions made by themodel till a certain date, orgainised and sorted with respect to date.
 
   #### Analysing evaluation
-    Navigate to analyse on the ui,
-    You will see a table that says "actual up" "predicted up" "actual down" "predicted down"
-    They tell us:
-      True Negative(TN) : how many no. of times has it happened that the model has predicted a downfall in the stock and it actually happened
+  Navigate to analyse on the ui,
+  You will see a table that says "actual up" "predicted up" "actual down" "predicted down"
+  They tell us:
+  True Negative(TN) : how many no. of times has it happened that the model has predicted a downfall in the stock and it actually happened
 
-      True Positive(TN) : how many no. of times has it predicted an upward growth and it actually happened
+  True Positive(TN) : how many no. of times has it predicted an upward growth and it actually happened
       
-      False Negative(FN) : how many no. of times has it predicted a downfall but actually the stock went up
+  False Negative(FN) : how many no. of times has it predicted a downfall but actually the stock went up
       
-      False Positive(FN) : how many no. of times has it predicted an upward growth but actually the stock fell down
+  False Positive(FN) : how many no. of times has it predicted an upward growth but actually the stock fell down
 
-    These help us calculate the accuracy, specificity, precision, recall, and lastly F1 score
+  These help us calculate the accuracy, specificity, precision, recall, and lastly F1 score
 
   #### Usage guidelines
-    This model is made solely for demonstration purposes only, DO NOT TRUST IT WITH MONEY!!!!!
+  This model is made solely for demonstration purposes only, DO NOT TRUST IT WITH MONEY!!!!!
 
 ### 3. The math involved
 
