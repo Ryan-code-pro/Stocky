@@ -22,7 +22,8 @@ Currently it predicts for only one parameter that is closing price, and for that
   #### Getting your own API
 
     Step 1: Get your own free API from https://www.alphavantage.co/ and copy it somewhere safe.
-    
+  
+  #### Setting it up in the cloned repository
     Step 2: Clone the official stocky repository https://github.com/Ryan-code-pro/Stocky.git
     
     Step 3: Now open the repository in your respective editor
@@ -46,5 +47,35 @@ Currently it predicts for only one parameter that is closing price, and for that
     Step 9: When it asks for your api paste your copied api key (note: your api key will not be visible after being pasted the prompt will still be blank, just hit enter)
 
     Step 10: You will now be able to see the ui.
+
+### 2. How to use
+  #### Viewing predictions
+    Navigate to dashboard in the ui,
+    Notice that there are two graphs, one a straight line the other quite zig zag.
+    The zig zag graph is the actual past data the model has just trained on, straight line represents our prediction model,
+    The points that the straight line touches next after the past data ends are our future predictions
+
+    Now navigate to predictions, here you will see all the future predictions made by themodel till a certain date, orgainised and sorted with respect to date.
+
+  #### Analysing evaluation
+    Navigate to analyse on the ui,
+    You will see a table that says "actual up" "predicted up" "actual down" "predicted down"
+    They tell us:
+      True Negative(TN) : how many no. of times has it happened that the model has predicted a downfall in the stock and it actually happened
+
+      True Positive(TN) : how many no. of times has it predicted an upward growth and it actually happened
+      
+      False Negative(FN) : how many no. of times has it predicted a downfall but actually the stock went up
+      
+      False Positive(FN) : how many no. of times has it predicted an upward growth but actually the stock fell down
+
+    These help us calculate the accuracy, specificity, precision, recall, and lastly F1 score
+
+  #### Usage guidelines
+    This model is made solely for demonstration purposes only, DO NOT TRUST IT WITH MONEY!!!!!
+
+### 3. The math involved
+
+I'll try to explain this in the most humanly understandable way( beware this part can be scary)
 
 
