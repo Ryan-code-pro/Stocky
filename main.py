@@ -4,13 +4,9 @@ matplotlib.use("Agg")
 from ann import LinearANN
 import pandas as pd
 import requests
+import getpass
 
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-api_key = os.getenv("API_KEY")
+api_key = getpass.getpass("Enter your Alpha Vantage API key: ").strip()
 
 url = "https://www.alphavantage.co/query"
 
