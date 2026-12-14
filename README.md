@@ -1,10 +1,10 @@
-#Stocky
+# Stocky
 
 Stocky is a handwritten (or **handtyped** precisely), neural network that uses linear regression on past stock data gathered from AlphaVantage API to predict future stock data.
 
 Currently it predicts for only one parameter that is closing price, and for that it has only a single neuron (**literally a single brain cell**).
 
-##Contents on the readme
+## Contents on the readme
 
 **1. How to setup on your system**
   - Getting your own API
