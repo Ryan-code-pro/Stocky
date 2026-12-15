@@ -78,4 +78,13 @@ Currently it predicts for only one parameter that is closing price, and for that
 
 I'll try to explain this in the most humanly understandable way( beware this part can be scary)
 
+**Data  Preparation**
+
+The first thing that we do before building any kind of AI model is prepare data. The stock data gathered from API is sorted into a dataframe using pandas, then each trading day is assigned a numerical index *x*, and it's closing price is represented by *y*. The dataset is split into 80% training data and 20% testing data. Before starting the training process we calculate a few statistical values to understand price movements.
+
+**Data processing**
+
+We measure the percentage change in closing price i.e. **Daily percentage return** by,
+
+
 
