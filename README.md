@@ -86,5 +86,15 @@ The first thing that we do before building any kind of AI model is prepare data.
 
 We measure the percentage change in closing price i.e. **Daily percentage return** by,
 
+<img width="391" height="92" alt="image" src="https://github.com/user-attachments/assets/831dcb2e-2824-4c37-bb6e-871d44086c97" />
+
+Then we calculate the average closing price over a selected period, i.e. Moving Average,
+
+<img width="250" height="80" alt="image" src="https://github.com/user-attachments/assets/02360198-7e4a-441c-ae4d-6d9df154b8dc" />
+
+
+
+
+
 
 
