@@ -21,20 +21,20 @@ Currently it predicts for only one parameter that is closing price, and for that
 ### 1. How to setup on your system
   #### Getting your own API
 
-    Step 1: Get your own free API from https://www.alphavantage.co/ and copy it somewhere safe.
+  Step 1: Get your own free API from https://www.alphavantage.co/ and copy it somewhere safe.
   
   #### Setting it up in the cloned repository
-    Step 2: Clone the official stocky repository https://github.com/Ryan-code-pro/Stocky.git
+  Step 2: Clone the official stocky repository https://github.com/Ryan-code-pro/Stocky.git
     
-    Step 3: Now open the repository in your respective editor
+  Step 3: Now open the repository in your respective editor
     
-    Step 4: Open your desired terminal, change directory to the cloned repository
+  Step 4: Open your desired terminal, change directory to the cloned repository
 
-    Step 5: Create a new virtual environment for ex. (in windows) paste in command prompt "python -m venv .stocky"
+  Step 5: Create a new virtual environment for ex. (in windows) paste in command prompt "python -m venv .stocky"
 
-    Step 6: Actiavte the virtual environment ,for the given example, paste in commnad prompt.stocky\Scripts\activate.bat
+  Step 6: Actiavte the virtual environment ,for the given example, paste in commnad prompt.stocky\Scripts\activate.bat
 
-    Step 7: Install the given dependencies  
+  Step 7: Install the given dependencies  
       - numpy
       - matplotlib
       - pandas
@@ -42,11 +42,11 @@ Currently it predicts for only one parameter that is closing price, and for that
       - python-dotenv
       - PySide6
 
-    Step 8: Now run ui.py
+  Step 8: Now run ui.py
 
-    Step 9: When it asks for your api paste your copied api key (note: your api key will not be visible after being pasted the prompt will still be blank, just hit enter)
+  Step 9: When it asks for your api paste your copied api key (note: your api key will not be visible after being pasted the prompt will still be blank, just hit enter)
 
-    Step 10: You will now be able to see the ui.
+  Step 10: You will now be able to see the ui.
 
 ### 2. How to use
   #### Viewing predictions
